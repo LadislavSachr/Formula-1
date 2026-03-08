@@ -58,7 +58,7 @@ h2{
 }
 
 .main{
-    height: 100%;
+    flex: 1;
 }
 
 /* TABLES */
