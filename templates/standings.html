@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <h1>ŽEBŘÍČEK {{"ŘIDIČŮ" if decider == "driver" else "TÝMŮ"}}</h1>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th scope="col" class="col-small">UMÍSTĚNÍ</th>
+                <th scope="col">{{"ŘIDIČ" if decider == "driver" else "TÝM"}}</th>
+                <th scope="col">BODY</th>
+                <th scope="col" class="col-small">HODNOTA</th>
+            </tr>
+            {% for name in standings %}
+                <tr>
+                    <td class="col-small">{{standings[name].position}}.</td>
+                    <td>{{name}}</td>
+                    <td>{{standings[name].points}}</td>
+                    <td class="col-small">{{standings[name].value if standings[name].value != None else ''}}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+{% endblock %}

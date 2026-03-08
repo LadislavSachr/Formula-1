@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <h1>PRAVIDLA</h1>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th scope="col" class="col-small">UMÍSTĚNÍ</th>
+                <th scope="col">ŘIDIČ - HODNOTA</th>
+                <th scope="col">TIP - ŘIDIČ</th>
+                <th scope="col">TÝM - HODNOTA</th>
+                <th scope="col">TIP - TÝM</th>
+            </tr>
+            {% for rule in rules %}
+                <tr>
+                    <td class="col-small">{{rule}}.</td>
+                    <td>{{rules[rule].driver_points}}</td>
+                    <td>{{rules[rule].driver_multiplier}}</td>
+                    <td>{{ rules[rule].team_points if rules[rule].team_points != None else '' }}</td>
+                    <td>{{ rules[rule].team_multiplier if rules[rule].team_multiplier != None else '' }}</td>
+                </tr>
+            {% endfor %}
+            <tr>
+                <th colspan="2" scope="row">BONUS ZA SPRÁVNÝ TIP UMÍSTĚNÍ</th>
+                <td >{{bonus}}</td>
+            </tr>
+        </table>
+    </div>
+    <div id="rules_explanation">
+        <h2>VYSVĚTLENÍ</h2>
+        <div class="table-container">
+            <table id="explanation-table">
+                <tr>
+                    <th scope="row">ŘIDIČ - HODNOTA</th>
+                    <td>Hodnota řidiče v souvislosti s jeho příčkou v Driver standings</td>
+                </tr>
+                <tr>
+                    <th scope="row">TIP - ŘIDIČ</th>
+                    <td>Násobitel hodnoty řidiče v souvislosti na pozici tipu</td>
+                </tr>
+                <tr>
+                    <th scope="row">TÝM - HODNOTA</th>
+                    <td>Hodnota týmu v souvislosti s jejich příčkou v Team standings</td>
+                </tr>
+                <tr>
+                    <th scope="row">TIP - TÝM</th>
+                    <td>Násobitel hodnoty týmu v souvislosti na pozici tipu</td>
+                </tr>
+                <tr>
+                    <th scope="row">BONUS ZA SPRÁVNÝ TIP UMÍSTĚNÍ</th>
+                    <td>Při správném tipu umístění řidiče nebo týmu ziskáš {{bonus}} bonus bodů</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+{% endblock %}
